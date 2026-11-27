@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#224c2e">
+  <title>Jardín contra Zombis</title>
+  <link rel="stylesheet" href="pvz.css">
+  <script src="pvz.js" defer></script>
+</head>
+<body>
+  <main class="game-shell">
+    <section id="main-menu" class="main-menu" aria-labelledby="menu-title">
+      <nav class="menu-options" aria-label="Opciones del juego">
+        <span class="menu-brand">🌻 Plantas vs. Zombis</span>
+        <button id="close-game-button" class="close-game-button" type="button">✕ Cerrar juego</button>
+      </nav>
+      <div class="menu-card">
+        <span class="menu-icon" aria-hidden="true">🌻</span>
+        <p class="eyebrow">DEFENSA DEL JARDÍN</p>
+        <h1 id="menu-title">Plantas vs. Zombis</h1>
+        <p class="menu-description">Prepara tus plantas y protege el jardín de la horda zombi.</p>
+        <button id="start-game-button" class="primary-button start-game-button" type="button">Empezar juego</button>
+        <p id="close-game-message" class="close-game-message" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <div id="game-content" hidden>
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">🌻</span>
+          <div>
+            <p class="eyebrow">DEFENSA DEL JARDÍN</p>
+            <h1>Plantas vs. Zombis</h1>
+          </div>
+        </div>
+        <div class="resources" aria-label="Recursos">
+          <div class="resource sun-resource"><span aria-hidden="true">☀️</span><strong id="sun-count">150</strong><small>soles</small></div>
+          <div class="resource nutrient-resource"><span aria-hidden="true">🧪</span><strong id="nutrient-count">1</strong><small>nutrientes</small></div>
+        </div>
+        <div class="game-controls">
+          <button id="speed-button" class="control-button" type="button" aria-label="Acelerar tiempo">⏩ <span>1×</span></button>
+          <button id="pause-button" class="control-button pause-button" type="button">⏸ Pausar</button>
+        </div>
+      </header>
+
+      <section class="level-panel" aria-label="Progreso de niveles">
+        <div class="level-heading">
+          <div>
+            <p class="eyebrow">TU AVENTURA</p>
+            <h2 id="level-title">Nivel 1 · El primer brote</h2>
+          </div>
+          <div class="wave-info"><span id="wave-label">Oleada 1 de 1</span><span id="game-clock">00:00</span></div>
+        </div>
+        <div class="level-track" id="level-track" aria-label="Niveles"></div>
+        <div class="progress-track"><div id="level-progress" class="progress-fill"></div></div>
+      </section>
+
+      <section class="garden-section" aria-label="Campo de juego">
+        <div class="garden-heading">
+          <div class="seed-bank" id="seed-bank" aria-label="Selecciona una planta"></div>
+          <div class="garden-hint" id="garden-hint">Elige una planta y toca una casilla para colocarla.</div>
+        </div>
+        <div class="garden-frame">
+          <div class="garden-label"><span>🏡</span><span>¡Protege tu jardín!</span><span>🧟</span></div>
+          <div id="board" class="board" role="grid" aria-label="Jardín de cinco filas y nueve columnas"></div>
+          <div id="game-overlay" class="game-overlay hidden" role="dialog" aria-modal="true">
+            <div class="overlay-card">
+              <span id="overlay-icon" class="overlay-icon">⏸️</span>
+              <h2 id="overlay-title">Juego en pausa</h2>
+              <p id="overlay-message">Tómate un respiro. Tu jardín espera.</p>
+              <button id="overlay-button" class="primary-button" type="button">Continuar</button>
+            </div>
+          </div>
+        </div>
+        <div class="garden-footer">
+          <div class="nutrient-tip"><span aria-hidden="true">✨</span><span><strong>Nutrir:</strong> gana nutrientes al derrotar zombis. Activa el botón y toca una planta para potenciarla.</span></div>
+          <button id="feed-button" class="feed-button" type="button">🧪 Nutrir planta <kbd>N</kbd></button>
+        </div>
+      </section>
+
+      <footer class="footer-note">
+        <span>💡 Los girasoles producen soles. Las podadoras protegen cada fila una vez; recoge el paquete que deja el último zombi.</span>
+        <span>Teclas: <kbd>Espacio</kbd> pausa · <kbd>1</kbd> velocidad normal / ×6</span>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
